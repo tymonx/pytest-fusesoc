@@ -77,7 +77,7 @@ classifiers = [
 Homepage = "https://gitlab.com/tymonx/pytest-fusesoc"
 Source = "https://gitlab.com/tymonx/pytest-fusesoc.git"
 Issues = "https://gitlab.com/tymonx/pytest-fusesoc/-/issues"
-Documentation = "https://gitlab.com/tymonx/pytest-fusesoc/-/blob/HEAD/README.md"
+Documentation = "https://tymonx.gitlab.io/pytest-fusesoc"
 
 [project.entry-points.pytest11]
 fusesoc = "pytest_fusesoc.plugin"
