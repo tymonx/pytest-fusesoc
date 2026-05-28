@@ -7,6 +7,7 @@ import shlex
 from pathlib import Path
 from typing import Any, Literal
 from collections.abc import Mapping
+from subprocess import run
 
 from pytest import (
     Session,
@@ -260,19 +261,31 @@ def pytest_sessionstart(session: Session) -> None:
     Args:
         session: The Pytest session object.
     """
-    config: Config = session.config
-
     # Get all defined pytest markers
-    config.stash[MARKERS] = [
+    session.config.stash[MARKERS] = [
         marker.partition(":")[0].partition("(")[0].strip()
-        for marker in config.getini("markers")
+        for marker in session.config.getini("markers")
     ]
 
-    config.stash[OPTIONS] = {
+    session.config.stash[OPTIONS] = {
         name.removeprefix("fusesoc_"): value
-        for name, value in vars(config.option).items()
+        for name, value in vars(session.config.option).items()
         if name.startswith("fusesoc_")
     }
+
+    config: Path | str | None = session.config.option.fusesoc_config
+
+    if not config and session.config.inipath:
+        config = session.config.inipath.parent / "fusesoc.conf"
+
+    cmd: list[str] = ["fusesoc"]
+
+    if config and Path(config).is_file():
+        cmd.extend(("--config", str(config)))
+
+    cmd.extend(("library", "list"))
+
+    run(cmd)
 
 
 def pytest_collect_file(file_path: Path, parent: Collector) -> Collector | None:

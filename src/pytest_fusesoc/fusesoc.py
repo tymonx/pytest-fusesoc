@@ -118,10 +118,13 @@ class FuseSoC:
                     self._update_attribute(name, value)
 
             if not self.cwd:
-                if item.config.inipath:
-                    self.cwd = item.config.inipath.parent
-                else:
-                    self.cwd = item.config.invocation_params.dir
+                self.cwd = item.config.invocation_params.dir
+
+            if not self.config and item.config.inipath:
+                config: Path = item.config.inipath.parent / "fusesoc.conf"
+
+                if config.is_file():
+                    self.config = config
 
     @property
     def flags(self) -> MutableMapping[str, object]:
