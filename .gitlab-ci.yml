@@ -57,10 +57,10 @@ workflow:
 pre-commit:
   extends: .pre-commit
 
-# deploy-pypi-public:
-#     extends: .deploy
-#     variables:
-#         UV_PUBLISH_TOKEN: $PYPI_API_TOKEN
+deploy-pypi-public:
+    extends: .deploy
+    environment: pypi
+
 deploy-pypi-gitlab:
   extends: .deploy
   variables:
