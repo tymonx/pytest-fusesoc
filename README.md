@@ -1,16 +1,17 @@
 <!-- SPDX-FileCopyrightText: 2026 Tymoteusz Blazejczyk <tymoteusz.blazejczyk@tymonx.com> -->
+
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
 # pytest-fusesoc
 
-[Pytest][] plugin to run simulation targets of [FuseSoc][] core.
+[Pytest] plugin to run simulation targets of [FuseSoc] core.
 
 ## Testing
 
 Create Python virtual environment:
 
 ```plaintext
-uv venv 
+uv venv
 ```
 
 Activate created Python virtual environment:
@@ -31,5 +32,5 @@ Run tests:
 pytest -s -v
 ```
 
-[Pytest]: https://docs.pytest.org
-[FuseSoC]: https://fusesoc.readthedocs.io
+[fusesoc]: https://fusesoc.readthedocs.io
+[pytest]: https://docs.pytest.org

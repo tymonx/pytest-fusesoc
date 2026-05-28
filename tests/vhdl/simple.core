@@ -1,7 +1,6 @@
 CAPI=2:
 # SPDX-FileCopyrightText: 2026 Tymoteusz Blazejczyk <tymoteusz.blazejczyk@tymonx.com>
 # SPDX-License-Identifier: Apache-2.0
-
 name: tests:vhdl:simple:1.0.0
 description: Test VHDL module
 license: Apache-2.0
@@ -9,20 +8,17 @@ license: Apache-2.0
 filesets:
   rtl:
     file_type: vhdlSource-2008
-    files:
-      - simple.vhd
-
+    files: [simple.vhd]
   tb:
     file_type: vhdlSource-2008
-    files:
-      - simple_tb.vhd
+    files: [simple_tb.vhd]
 
 targets:
   default: &default
     filesets: [rtl]
     toplevel: simple
 
-  ghdl: &ghdl
+  ghdl:
     <<: *default
     description: Test VHDL module by using GHDL as HDL simulator
     toplevel: simple_tb
@@ -30,7 +26,7 @@ targets:
     flow: sim
     flow_options:
       tool: ghdl
-      analyze_options: ["-fsynopsys"]
+      analyze_options: [-fsynopsys]
 
   ghdl-cocotb:
     <<: *default
@@ -39,5 +35,5 @@ targets:
     flow: sim
     flow_options:
       tool: ghdl
-      analyze_options: ["-fsynopsys"]
+      analyze_options: [-fsynopsys]
       cocotb_module: tests.vhdl.simple_tb

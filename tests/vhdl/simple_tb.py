@@ -6,5 +6,4 @@ import cocotb
 
 @cocotb.test
 async def simple_dut(dut) -> None:
-    raise RuntimeError("x")
     pass

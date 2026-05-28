@@ -1,7 +1,6 @@
 ---
 # SPDX-FileCopyrightText: 2026 Tymoteusz Blazejczyk <tymoteusz.blazejczyk@tymonx.com>
 # SPDX-License-Identifier: Apache-2.0
-
 workflow:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
@@ -10,51 +9,61 @@ workflow:
     - if: $CI_COMMIT_TAG
 
 .python:
-    variables:
-        PYTHON_VERSION: '3.12'
-        PYTHON_IMAGE: ghcr.io/astral-sh/uv:python${PYTHON_VERSION}-trixie
-        XDG_CACHE_HOME: ${CI_PROJECT_DIR}/.cache
-    cache:
-        - key: cache-$CI_COMMIT_REF_SLUG
-          fallback_keys:
-            - cache-$CI_DEFAULT_BRANCH
-            - cache-default
-          paths:
-            - .*cache/
-            - .venv/
-    image: ${PYTHON_IMAGE}
-    needs: []
-    before_script:
-        - uv venv
-        - . .venv/bin/activate
-        - uv pip install --editable .[dev]
+  variables:
+    PYTHON_VERSION: '3.12'
+    PYTHON_IMAGE: ghcr.io/astral-sh/uv:python${PYTHON_VERSION}-trixie
+  image: ${PYTHON_IMAGE}
+  needs: []
+
+.python-venv:
+  extends: .python
+  variables:
+    PIP_DEPENDENCY: dev
+  before_script:
+    - test -d .venv || uv venv
+    - . .venv/bin/activate
+    - uv pip install --editable .[${PIP_DEPENDENCY:-dev}]
+
+.cache:
+  variables:
+    XDG_CACHE_HOME: ${CI_PROJECT_DIR}/.cache
+  cache:
+    - key: ${CI_JOB_NAME}-${CI_COMMIT_REF_SLUG}
+      fallback_keys:
+        - ${CI_JOB_NAME}-${CI_DEFAULT_BRANCH}
+        - ${CI_JOB_NAME}-default
+      paths: [.*cache/, .venv/]
+
+.pre-commit:
+  extends: [.python-venv, .cache]
+  variables:
+    PIP_DEPENDENCY: lint
+  script: [pre-commit run --color always --all-files]
+
+.test:
+  extends: [.python-venv, .cache]
+  variables:
+    PIP_DEPENDENCY: test
 
 .deploy:
-    extends: .python
-    variables:
-        UV_PUBLISH_TOKEN: $CI_JOB_TOKEN
-        UV_PUBLISH_URL: ${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi
-    rules:
-        - if: $CI_COMMIT_TAG || $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-          when: always
-        - when: never
-    script:
-        - uv build
-        - uv publish
+  extends: .python
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_TAG || $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: always
+    - when: never
+  script: [uv build, uv publish]
 
-reuse:
-    extends: .python
-    script:
-        - reuse lint
+pre-commit:
+  extends: .pre-commit
 
+# deploy-pypi-public:
+#     extends: .deploy
+#     variables:
+#         UV_PUBLISH_TOKEN: $PYPI_API_TOKEN
 deploy-pypi-gitlab:
-    extends: .deploy
-    variables:
-        UV_PUBLISH_TOKEN: $PYPI_API_TOKEN
-
-deploy-pypi-gitlab:
-    extends: .deploy
-    variables:
-        UV_PUBLISH_USERNAME: gitlab-ci-token
-        UV_PUBLISH_PASSWORD: $CI_JOB_TOKEN
-        UV_PUBLISH_URL: ${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi
+  extends: .deploy
+  variables:
+    UV_PUBLISH_USERNAME: gitlab-ci-token
+    UV_PUBLISH_PASSWORD: $CI_JOB_TOKEN
+    UV_PUBLISH_URL: ${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/pypi

@@ -83,15 +83,24 @@ Documentation = "https://gitlab.com/tymonx/pytest-fusesoc/-/blob/HEAD/README.md"
 fusesoc = "pytest_fusesoc.plugin"
 
 [project.optional-dependencies]
+cocotb = [
+    "cocotb==2.0.1",
+]
 lint = [
+    "pytest-fusesoc[cocotb]",
+    "pre-commit==4.6.0",
     "ruff==0.15.14",
     "mypy==2.1.0",
     "reuse==6.2.0",
+    "mdformat==1.0.0",
+    "yamlfix==1.19.1",
     "pyright==1.1.409",
+    "nodejs-wheel-binaries==24.15.0",
     "codespell==2.4.2",
     "types-pyyaml==6.0.12.20260518",
 ]
 test = [
+    "pytest-fusesoc[cocotb]",
     "pytest-cov==7.1.0",
     "pytest-html==4.2.0",
 ]
@@ -113,3 +122,7 @@ source = "vcs"
 [tool.pytest]
 pythonpath = ["src", "."]
 testpaths = ["tests"]
+
+[tool.yamlfix]
+whitelines = 1
+section_whitelines = 1
