@@ -1,3 +1,6 @@
+.. SPDX-FileCopyrightText: 2026 Tymoteusz Blazejczyk <tymoteusz.blazejczyk@tymonx.com>
+.. SPDX-License-Identifier: Apache-2.0
+
 Markers Reference
 #################
 

@@ -28,4 +28,6 @@ master_doc = "index"
 project = "pytest-fusesoc"
 author = ""  # prevent printing extra "By {author}" above copyright line in HTML footer
 years = f"2026-{datetime.now().year}"
-copyright = f"{datetime.now().year} Tymoteusz Blazejczyk <tymoteusz.blazejczyk@tymonx.com>"
+copyright = (
+    f"{datetime.now().year} Tymoteusz Blazejczyk <tymoteusz.blazejczyk@tymonx.com>"
+)

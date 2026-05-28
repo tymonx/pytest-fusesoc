@@ -8,7 +8,10 @@ The `pytest-fusesoc` plugin allows to use [pytest] to discover and run simulatio
 Furthermore, test capabilities can be greatly increased with existing [pytest plugins], [pytest] built-in
 features like [fixtures], test parametrization [@pytest.mark.parametrize], tests reporting and more.
 
+For more details, please refer to the official [documentation].
+
 [@pytest.mark.parametrize]: https://docs.pytest.org/en/stable/how-to/parametrize.html#pytest-mark-parametrize-parametrizing-test-functions
+[documentation]: https://tymonx.gitlab.io/pytest-fusesoc/
 [fixtures]: https://docs.pytest.org/en/stable/explanation/fixtures.html
 [fusesoc]: https://fusesoc.readthedocs.io/en/stable/
 [pytest]: https://docs.pytest.org/en/stable/
