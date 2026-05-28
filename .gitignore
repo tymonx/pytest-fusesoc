@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Tymoteusz Blazejczyk <tymoteusz.blazejczyk@tymonx.com>
+# SPDX-License-Identifier: Apache-2.0
+
+# Ignore all
+*
+
+# Except the following
+!*/
+!.gitignore
+!*.conf
+!*.core
+!*.toml
+!*.yaml
+!*.vhdl
+!*.vhd
+!*.yml
+!*.txt
+!*.svh
+!*.sv
+!*.py
+!*.md
+!*.vh
+!*.v
+
+# Ignore these directories
+.*venv*/
+.*cache*/
+*build*/
