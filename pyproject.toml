@@ -86,6 +86,13 @@ fusesoc = "pytest_fusesoc.plugin"
 cocotb = [
     "cocotb==2.0.1",
 ]
+docs = [
+    "sphinx==9.1.0",
+    "sphinx-book-theme==1.2.0",
+    "phinx-autofixture==0.4.1",
+    "sphinx-argparse-cli==1.21.3",
+    "sphinx-argparse==0.5.2",
+]
 lint = [
     "pytest-fusesoc[cocotb]",
     "pre-commit==4.6.0",
@@ -105,8 +112,10 @@ test = [
     "pytest-html==4.2.0",
 ]
 dev = [
+    "pytest-fusesoc[cocotb]",
     "pytest-fusesoc[lint]",
     "pytest-fusesoc[test]",
+    "pytest-fusesoc[docs]",
 ]
 
 [build-system]
@@ -126,3 +135,6 @@ testpaths = ["tests"]
 [tool.yamlfix]
 whitelines = 1
 section_whitelines = 1
+
+[tool.codespell]
+skip = "./docs/build/*"

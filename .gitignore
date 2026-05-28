@@ -15,6 +15,7 @@
 !*.vhd
 !*.yml
 !*.txt
+!*.rst
 !*.svh
 !*.sv
 !*.py
@@ -23,6 +24,7 @@
 !*.v
 
 # Ignore these directories
+docs/build/*
 .*venv*/
 .*cache*/
 *build*/

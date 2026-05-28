@@ -20,7 +20,25 @@ class FuseSoC:
         system: str | None = None,
         target: str | None = None,
     ) -> None:
-        """Create new instance of FuseSoC."""
+        """Create new instance of FuseSoC to run target of FuseSoC core.
+
+        Examples:
+
+        .. code:: python
+
+           import pytest
+           from pytest_fusesoc import FuseSoC
+
+           @pytest.mark.fusesoc("vendor:library:name", target="sim")
+           def test_sim(fusesoc: FuseSoC) -> None:
+               \"\"\"Run simulation target of FuseSoC core.\"\"\"
+               fusesoc.run()
+
+        Args:
+            item: Pytest item associated with test.
+            system: Name of FuseSoC core to run in form of VLN ``<vendor>:<library>:<name>``.
+            target: Name of FuseSoC core target to run.
+        """
         # fusesoc --help
         self.cores_roots: Sequence[Path | str] = []
         """Add additional directories containing cores."""
@@ -38,7 +56,7 @@ class FuseSoC:
         """Write log messages to file."""
 
         self.ssh_trustfile: Path | str | None = None
-        """Override trustfile in fusesoc.conf."""
+        """Override trustfile in ``fusesoc.conf``."""
 
         # fusesoc run --help
         self.clean: bool = False
@@ -48,7 +66,7 @@ class FuseSoC:
         """Reference source files from their current location instead of exporting to a build tree."""
 
         self.build_root: Path | str | None = None
-        """Output directory for build. VLNV will be appended (defaults to build/)."""
+        """Output directory for build. VLNV will be appended (defaults to ``build/``)."""
 
         self.work_root: Path | str | None = None
         """Output directory for build. VLNV will not be appended (overrides build-root)."""
@@ -75,7 +93,7 @@ class FuseSoC:
         """Resolve environment variables in FuseSoC (defaults to no resolution)."""
 
         self.system_name: str | None = None
-        """Override default VLNV name for system."""
+        """Override default ``VLNV`` name for system."""
 
         self.allow_additional_properties: bool = False
         """Allow additional properties in core files."""
@@ -183,8 +201,8 @@ class FuseSoC:
         """Run target of FuseSoC core.
 
         Args:
-            *backendargs: Additional arguments passed to backend.
-            **parameters: Additional named parameters passed to backend.
+            *backendargs: Additional arguments passed to Edalize backend.
+            **parameters: Additional named parameters passed to Edalize backend.
         """
         __tracebackhide__ = True
 

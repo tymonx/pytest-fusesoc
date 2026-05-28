@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, Literal
 from collections.abc import Mapping
 from subprocess import run
+from argparse import ArgumentParser
 
 from pytest import (
     Session,
@@ -29,7 +30,20 @@ from .file import File
 
 @fixture
 def fusesoc(request: FixtureRequest) -> FuseSoC:
-    """FuseSoC instance."""
+    """Return a :class:`~pytest_fusesoc.FuseSoC` instance to run target of FuseSoC core.
+
+    Examples:
+
+    .. code:: python
+
+       import pytest
+       from pytest_fusesoc import FuseSoC
+
+       @pytest.mark.fusesoc("vendor:library:name", target="sim")
+       def test_sim(fusesoc: FuseSoC) -> None:
+           \"\"\"Run simulation target of FuseSoC core.\"\"\"
+           fusesoc.run()
+    """
     return FuseSoC(request.function)
 
 
@@ -235,6 +249,14 @@ def pytest_addoption(parser: Parser, pluginmanager: PytestPluginManager) -> None
             help=attrs["help"],
             type=ini_type,
         )
+
+
+def _options_for_documentation() -> ArgumentParser:
+    parser: Parser = Parser()
+
+    pytest_addoption(parser, PytestPluginManager())
+
+    return parser.optparser
 
 
 def pytest_configure(config: Config) -> None:

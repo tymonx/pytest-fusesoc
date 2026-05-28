@@ -54,8 +54,26 @@ workflow:
     - when: never
   script: [uv build, uv publish]
 
+.docs:
+  extends: [.python-venv, .cache]
+  stage: build
+  variables:
+    PIP_DEPENDENCY: docs
+  artifacts:
+    paths: [docs/build/]
+  script: [sphinx-build docs/source docs/build]
+
+docs:
+  extends: .docs
+
 pre-commit:
   extends: .pre-commit
+
+pages:
+  extends: .deploy
+  needs: [docs]
+  pages: true
+  script: [mv docs/build public]
 
 deploy-pypi-public:
   extends: .deploy

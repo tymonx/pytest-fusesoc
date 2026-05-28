@@ -4,33 +4,12 @@
 
 # pytest-fusesoc
 
-[Pytest] plugin to run simulation targets of [FuseSoc] core.
+The `pytest-fusesoc` plugin allows to use [pytest] to discover and run simulation targets defined in [FuseSoC] `*.core` files.
+Furthermore, test capabilities can be greatly increased with existing [pytest plugins], [pytest] built-in
+features like [fixtures], test parametrization [@pytest.mark.parametrize], tests reporting and more.
 
-## Testing
-
-Create Python virtual environment:
-
-```plaintext
-uv venv
-```
-
-Activate created Python virtual environment:
-
-```plaintext
-. .venv/bin/activate
-```
-
-Install project in editable mode with `dev` dependencies:
-
-```plaintext
-uv pip install --editable .[dev]
-```
-
-Run tests:
-
-```plaintext
-pytest -s -v
-```
-
-[fusesoc]: https://fusesoc.readthedocs.io
-[pytest]: https://docs.pytest.org
+[@pytest.mark.parametrize]: https://docs.pytest.org/en/stable/how-to/parametrize.html#pytest-mark-parametrize-parametrizing-test-functions
+[fixtures]: https://docs.pytest.org/en/stable/explanation/fixtures.html
+[fusesoc]: https://fusesoc.readthedocs.io/en/stable/
+[pytest]: https://docs.pytest.org/en/stable/
+[pytest plugins]: https://docs.pytest.org/en/stable/reference/plugin_list.html
