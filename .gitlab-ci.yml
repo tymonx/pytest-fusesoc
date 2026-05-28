@@ -58,8 +58,8 @@ pre-commit:
   extends: .pre-commit
 
 deploy-pypi-public:
-    extends: .deploy
-    environment: pypi
+  extends: .deploy
+  environment: pypi
   rules:
     - if: $CI_COMMIT_TAG
       when: always
